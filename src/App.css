@@ -1,3 +1,37 @@
+.app-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.settings-nav-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.settings-nav-button .icon {
+  opacity: 0.7;
+}
+
+.settings-nav-button:hover .icon {
+  opacity: 1;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
