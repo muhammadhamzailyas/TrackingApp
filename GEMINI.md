@@ -76,6 +76,13 @@ Do not introduce additional frameworks, libraries, databases, or services withou
 - Do not overwrite user work or delete files without permission.
 - Explain important technical decisions in clear, concise language.
 - Help the developer understand the reasoning behind significant implementation choices.
+- Keep preference values consistent: define options and defaults in one typed source of truth, ensure defaults match available UI options exactly, and use literal unions or equivalent types instead of loosely typed strings.
+- Validate persisted data at runtime: never assume JSON parsed from localStorage matches a TypeScript interface; validate its structure, allowed values, and constraints, and safely fall back to defaults for invalid or corrupted data.
+- Handle storage failures: wrap localStorage reads and writes in error handling, keep the application usable with in-memory state when storage is unavailable, and never report a successful save if persistence fails.
+- Preserve user changes until explicitly saved: distinguish the current draft from the last successfully saved values, restore saved values on discard, and do not update the saved baseline after a failed save.
+- Test edge cases: add automated tests for invalid data, malformed JSON, unavailable storage, failed writes, and important user interactions; run tests, lint, and the production build before declaring implementation complete.
+- Use accessible native controls: associate labels with inputs, use semantic fieldsets and legends for related settings, preserve keyboard accessibility, provide visible focus indicators, and prefer native controls over unnecessary custom interactions.
+- Preserve existing project conventions: reuse existing CSS variables, theme support, and project architecture; do not introduce unrelated dependencies, abstractions, or features without a clear requirement.
 
 ## 8. Testing and Verification
 
