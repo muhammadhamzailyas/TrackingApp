@@ -1,75 +1,78 @@
-# React + TypeScript + Vite
+# TrackingApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TrackingApp is a reader-focused React application for manga, manhwa, manhua,
+comics, novels, web novels, and books.
 
-Currently, two official plugins are available:
+## What is implemented
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Annual reading goal:** Set a yearly completed-title target, update progress,
+  and save or discard changes. Data is stored locally in the browser.
+- **Reading preferences:** Choose a default reading status, preferred formats,
+  a rating scale, and mature-content visibility. Preferences are validated and
+  saved locally.
+- **Animated action button demo:** Try simulated success and failure actions at
+  [`/demos/animated-action-button`](http://localhost:5173/demos/animated-action-button).
 
-## React Compiler
+Library management, reading history, reviews, and recommendations are planned
+but are not implemented in this MVP. The rating scale is a preference; rating
+and review entry is not yet available.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies
 
-## Expanding the ESLint configuration
+- React 19 and TypeScript
+- Vite
+- Plain CSS with shared light/dark theme variables
+- Vitest, jsdom, and React Testing Library
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Local development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requirements: Node.js and npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite. Main sections:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `/` — home
+- `/reading-goal` — annual reading goal
+- `/settings/preferences` — reading preferences
+- `/demos/animated-action-button` — motion assignment demonstration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Quality checks
 
+```sh
+npm test
+npm run lint
+npm run build
 ```
+
+`npm run preview` serves the production build locally after `npm run build`.
+The app is a static Vite SPA; a production host should rewrite page URLs to
+`index.html` so direct visits to nested paths work. No deployment has been
+configured or performed.
+
+## Animated button motion and accessibility
+
+Hover, focus, button feedback, and state indicators transition over roughly
+160–180 ms, using ease-out cubic-bezier timing for movement and opacity. The
+loading spinner rotates over 800 ms with linear easing. The
+`prefers-reduced-motion` media query removes transitions, transforms, and
+spinner rotation.
+
+The demo uses native buttons, so keyboard activation works without custom key
+handling. Focus is visibly outlined, duplicate activation is blocked while an
+action is pending, and a visible status region announces loading and the
+success or error result.
+
+## AI-assisted development
+
+AI assistance was used to explore and implement features. Both Reading
+Preferences approaches were manually reviewed; the structured version was
+retained for its runtime validation, explicit save/discard behavior, storage
+error handling, accessible native controls, and focused tests. During
+integration, dark-theme feedback styling was changed to use the existing theme
+foreground color. Reading Goals and its tests were preserved, and the final
+routes, saved preferences, responsive layouts, and motion behavior were
+verified without adding a new design system.
